@@ -35,6 +35,400 @@ const resources = [
     docs: 'https://github.com/AgriciDaniel/claude-seo#readme',
     docsLabel: '查看使用說明（英文） ↗',
     prompt: '請幫我閱讀並評估這個 GitHub 專案的 Claude SEO 是否適合我的網站：https://github.com/AgriciDaniel/claude-seo 。先確認一件事：這支 Skill 只能在 Claude Code 裡使用，如果我現在用的不是 Claude Code，請直接告訴我不適用，並改推薦我用本站延伸資源裡的 SEO Coach，不要勉強安裝。如果適用，先說明安裝位置、必要的檔案與權限，以及全面健檢大約會耗用多少 AI 額度，再協助我安裝並驗證 Skill 可以使用。健檢只做讀取與報告：只能檢查已公開的網址，先針對單一頁面或小範圍試跑，把問題清單與修復優先順序給我確認。不要擅自改動我的網站、不要啟用任何需要付費或 API 金鑰的第三方服務、不要用它大量產生新頁面，也不要部署正式版本。任何修改先走 Branch 與 PR，由我確認後再合併。'
+  },
+  {
+    "id": "frontend-design",
+    "category": "設計／網站美學",
+    "title": "Frontend Design — 建立有個人特色的網站",
+    "description": "讓 AI 依網站主題、品牌與讀者，重新思考字型、色彩、排版與視覺方向，避免常見的模板化設計。",
+    "threshold": "門檻：可先閱讀 Skill 作為文字指引，不必安裝。",
+    "audience": "適合：想改善網站整體風格與辨識度的人",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+    "linkLabel": "GitHub 專案與說明 ↗",
+    "prompt": "請先閱讀 Frontend Design 的官方來源：https://github.com/anthropics/skills/tree/main/skills/frontend-design 。依我的網站定位提出三種視覺方向，說明字型、配色、排版及圖片運用。先讓我選擇，不要直接改站；保留既有功能、手機體驗與無障礙。 先確認 AI 工具能力、來源授權、必要環境與權限；不要擅自安裝套件、改動網站或部署正式版本。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "ui-ux-pro-max",
+    "category": "設計／配色與字型",
+    "title": "UI/UX Pro Max — 建立一致的設計風格",
+    "description": "提供配色、字型、介面與設計系統建議，讓網站不同頁面維持一致的品牌風格。",
+    "threshold": "門檻：完整資料搜尋與設計系統產生功能需要 Python；文字建議不等於完整執行。",
+    "audience": "適合：想建立一致品牌風格、改善介面的人",
+    "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "linkLabel": "GitHub 專案與說明 ↗",
+    "prompt": "請先閱讀 UI/UX Pro Max 的官方來源：https://github.com/nextlevelbuilder/ui-ux-pro-max-skill 。檢查網站色彩、字型、間距、按鈕與頁面一致性，依品牌需求提出建議；先查既有設計規範，不要引入第二套互相衝突的設計系統。 先確認 AI 工具能力、來源授權、必要環境與權限；不要擅自安裝套件、改動網站或部署正式版本。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "gsap-skills",
+    "category": "設計／網頁動畫",
+    "title": "GSAP Skills — 設計細緻的網頁動效",
+    "description": "讓 AI 參考專業動畫技術，規劃文字、圖片、滾動與互動效果，改善網站的動態體驗。",
+    "threshold": "門檻：實作需網站開發環境；先確認是否真的需要 GSAP。",
+    "audience": "適合：想改善品牌首頁、作品集及故事型網頁的人",
+    "url": "https://github.com/greensock/gsap-skills",
+    "linkLabel": "GitHub 專案與說明 ↗",
+    "prompt": "請先閱讀 GSAP Skills 的官方來源：https://github.com/greensock/gsap-skills 。先檢查網站既有動效，再提出適合的文字、圖片與滾動動畫，優先沿用現有能力；確認授權、手機效能、鍵盤與 prefers-reduced-motion，無 JavaScript 時仍應可閱讀。 先確認 AI 工具能力、來源授權、必要環境與權限；不要擅自安裝套件、改動網站或部署正式版本。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "motion-design-skill",
+    "category": "設計／動態素材",
+    "title": "Motion Design Skill — 製作專屬小動畫",
+    "description": "為網站設計品牌 Logo、圖示、插畫與提示動畫等動態素材，讓視覺細節更貼合品牌。",
+    "threshold": "門檻：動畫檔案輸出依 AI 環境而異，部分格式可能需額外工具或 Creator MCP。",
+    "audience": "適合：希望製作專屬動態素材的人",
+    "url": "https://github.com/LottieFiles/motion-design-skill",
+    "linkLabel": "GitHub 專案與說明 ↗",
+    "prompt": "請先閱讀 Motion Design Skill 的官方來源：https://github.com/LottieFiles/motion-design-skill 。提出適合我的品牌 Logo、圖示或插畫的動態素材構想，確認可輸出的格式，評估檔案大小、相容性及靜態替代方案。 先確認 AI 工具能力、來源授權、必要環境與權限；不要擅自安裝套件、改動網站或部署正式版本。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "blender-skills",
+    "category": "設計／3D 素材",
+    "title": "Blender Skills — 製作網站立體視覺素材",
+    "description": "協助 AI 製作 3D 主視覺、產品模型、品牌場景與立體插畫，可輸出圖片或經優化的網頁模型。",
+    "threshold": "門檻：實際建模需 Blender 執行環境；網頁模型另需格式與效能評估。",
+    "audience": "適合：想打造有立體感的主視覺、商品展示或作品集的人",
+    "url": "https://github.com/EL4CTEO/blender-skills",
+    "linkLabel": "GitHub 專案與說明 ↗",
+    "prompt": "請先閱讀 Blender Skills 的官方來源：https://github.com/EL4CTEO/blender-skills 。根據網站品牌提出三種 3D 素材構想，確認 Blender 是否可用，優先評估靜態渲染圖；如需互動模型，檢查 glTF/GLB、材質授權、檔案大小、手機效能與替代內容。 先確認 AI 工具能力、來源授權、必要環境與權限；不要擅自安裝套件、改動網站或部署正式版本。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "copywriting",
+    "category": "內容／品牌與文案",
+    "title": "Copywriting — 讓網站清楚介紹你",
+    "description": "協助整理首頁標題、個人介紹、服務特色與行動引導，讓訪客理解你的專業及網站提供的價值。",
+    "threshold": "門檻：可先將 Skill 作為對話指引。",
+    "audience": "適合：個人品牌、自由工作者、顧問及服務型網站主人",
+    "url": "https://github.com/coreyhaines31/marketingskills/tree/main/skills/copywriting",
+    "linkLabel": "GitHub 專案與說明 ↗",
+    "prompt": "請先閱讀 Copywriting 的官方來源：https://github.com/coreyhaines31/marketingskills/tree/main/skills/copywriting 。先了解我的定位、服務、讀者及語氣，再提出首頁標題、自我介紹、服務說明與行動按鈕的修改建議。保留個人特色，不虛構見證、資格或成果。 先確認 AI 工具能力、來源授權、必要環境與權限；不要擅自安裝套件、改動網站或部署正式版本。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "webapp-testing",
+    "category": "維護／功能測試",
+    "title": "Webapp Testing — 讓 AI 實際操作網站",
+    "description": "讓 AI 透過瀏覽器檢查導覽、搜尋、按鈕、手機版及已啟用的互動功能，找出修改前後的問題。",
+    "threshold": "門檻：需要程式執行、瀏覽器及 Playwright 等工具；純聊天不等於測試。",
+    "audience": "適合：初版完成、改版或新增功能後想驗證網站的人",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
+    "linkLabel": "GitHub 專案與說明 ↗",
+    "prompt": "請先閱讀 Webapp Testing 的官方來源：https://github.com/anthropics/skills/tree/main/skills/webapp-testing 。先確認可用的瀏覽器測試工具，實際檢查電腦與手機版的導覽、連結、按鈕、搜尋、版面溢出及已啟用功能。提供截圖、問題及測試結果，未執行標明未測試；不要提交真實表單、預約或交易。 先確認 AI 工具能力、來源授權、必要環境與權限；不要擅自安裝套件、改動網站或部署正式版本。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "anatomy",
+    "category": "延伸／互動知識",
+    "title": "Anatomy — 把知識變成互動圖解",
+    "description": "將物件結構、抽象概念與運作原理轉為讀者可操作的圖解，適合教學與專業知識展示。",
+    "threshold": "門檻：需程式開發、瀏覽器驗證及知識正確性核對。",
+    "audience": "適合：教師、知識型創作者與技術工作者",
+    "url": "https://skills.wheresryan.sh/anatomy",
+    "linkLabel": "官方網站與作品 ↗",
+    "prompt": "請先閱讀 Anatomy 的官方來源：https://skills.wheresryan.sh/anatomy 。先看作品與 Skill，提出三個與我的網站相關的互動圖解構想，選定後製作獨立預覽，確認知識正確性與手機操作。 先確認 AI 工具能力、來源授權、必要環境與權限；不要擅自安裝套件、改動網站或部署正式版本。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "algorithmic-art",
+    "category": "延伸／數位藝術",
+    "title": "Algorithmic Art — 創造互動式藝術作品",
+    "description": "利用程式與數學規則製作可變化的藝術作品，讓讀者透過操作參與創作。",
+    "threshold": "門檻：需要 JavaScript／p5.js 等執行環境。",
+    "audience": "適合：藝術家、設計師及創意網站主人",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/algorithmic-art",
+    "linkLabel": "GitHub 專案與說明 ↗",
+    "prompt": "請先閱讀 Algorithmic Art 的官方來源：https://github.com/anthropics/skills/tree/main/skills/algorithmic-art 。提出三個符合網站主題的生成式藝術構想，先製作獨立 HTML 預覽，注意原創性、手機效能及閱讀不受干擾。 先確認 AI 工具能力、來源授權、必要環境與權限；不要擅自安裝套件、改動網站或部署正式版本。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "canvas-design",
+    "category": "延伸／平面創作",
+    "title": "Canvas Design — 製作封面與宣傳素材",
+    "description": "為文章、活動或社群內容設計具有一致品牌風格的封面、海報及平面素材。",
+    "threshold": "門檻：需具備圖像或文件製作能力的 AI 環境。",
+    "audience": "適合：經營部落格、課程、活動與品牌內容的人",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/canvas-design",
+    "linkLabel": "GitHub 專案與說明 ↗",
+    "prompt": "請先閱讀 Canvas Design 的官方來源：https://github.com/anthropics/skills/tree/main/skills/canvas-design 。依品牌色、字型、主題與讀者提出封面或海報構圖，確認實際尺寸、繁體中文正確性、素材授權與一致性。 先確認 AI 工具能力、來源授權、必要環境與權限；不要擅自安裝套件、改動網站或部署正式版本。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "remotion-skills",
+    "category": "延伸／影音創作",
+    "title": "Remotion Skills — 用程式製作影音內容",
+    "description": "讓 AI 透過 React 製作可重用的影片模板，適合品牌介紹、課程及文章影音化。",
+    "threshold": "門檻：需要 Node.js、Remotion 與影片渲染環境，商用授權需另核對。",
+    "audience": "適合：有影音內容經營需求的網站主人",
+    "url": "https://github.com/remotion-dev/skills",
+    "linkLabel": "GitHub 專案與說明 ↗",
+    "prompt": "請先閱讀 Remotion Skills 的官方來源：https://github.com/remotion-dev/skills 。先評估我的影音用途及目前 AI 是否能執行 Remotion，提出獨立影片模板構想，確認素材與商用授權、輸出格式及渲染成本。 先確認 AI 工具能力、來源授權、必要環境與權限；不要擅自安裝套件、改動網站或部署正式版本。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "awesome-design-md",
+    "category": "設計／風格參考",
+    "title": "Awesome DESIGN.md — 找到喜歡的設計語言",
+    "description": "瀏覽知名網站的設計分析文件，從色彩、字體、間距與元件規則挑選適合自己的參考方向。",
+    "threshold": "門檻：可先閱讀 Markdown；不需安裝。範例不是品牌官方授權或可直接複製的網站。",
+    "audience": "適合：不知道如何描述喜歡的網站風格的人",
+    "url": "https://github.com/VoltAgent/awesome-design-md",
+    "linkLabel": "GitHub 專案與說明 ↗",
+    "prompt": "請先閱讀 Awesome DESIGN.md 的官方來源：https://github.com/VoltAgent/awesome-design-md 。請依我選定的 DESIGN.md 分析色彩角色、字體、構圖與元件規則，再改寫成符合我品牌的設計指引；不要複製原品牌標誌、素材、文案或完整網站。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "style-extractor",
+    "category": "設計／參考網站分析",
+    "title": "Style Extractor — 把喜歡的網站風格說清楚",
+    "description": "分析參考網站的視覺語言，包括配色、版面、字型與動態細節，整理成 AI 可理解的設計參考。",
+    "threshold": "門檻：完整抽取依瀏覽器、腳本及可讀取的來源而定；只分析有權存取的頁面。",
+    "audience": "適合：有參考網站但不懂設計術語的人",
+    "url": "https://github.com/Lucent-Snow/style-extractor",
+    "linkLabel": "GitHub 專案與說明 ↗",
+    "prompt": "請先閱讀 Style Extractor 的官方來源：https://github.com/Lucent-Snow/style-extractor 。分析我提供的公開或獲授權網站，區分實際觀察與推測，整理可借鑑的設計原則及自己的品牌方案，不複製原站資產或業務邏輯。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "gemini-frontend-design",
+    "category": "設計／首屏與構圖",
+    "title": "Gemini Frontend Design — 從主視覺開始設計",
+    "description": "Google Gemini DemoLab 的前端設計指引，著重視覺方向、首頁首屏、排版、圖像及實際畫面檢查。",
+    "threshold": "門檻：先閱讀官方 Skill；完整流程取決於 AI 的程式、圖像及瀏覽器能力。",
+    "audience": "適合：想改善首頁構圖與整體視覺的人",
+    "url": "https://github.com/google-gemini/demolab",
+    "linkLabel": "GitHub 專案與說明 ↗",
+    "prompt": "請先閱讀 Gemini Frontend Design 的官方來源：https://github.com/google-gemini/demolab 。請找出官方 gemini-frontend-design Skill，依我的網站定位提出有明確主視覺與閱讀順序的設計方向，檢查桌面與手機畫面，未實際渲染就標明未測試。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "stitch-skills",
+    "category": "設計／原型與設計規範",
+    "title": "Google Stitch Skills — 從設計稿走向網站",
+    "description": "透過 Stitch 設計工作流程探索介面原型、整理 DESIGN.md，或從現有前端萃取設計規範供後續修改。",
+    "threshold": "門檻：完整流程需 Stitch MCP、適用帳號及工具環境；生成設計稿不等於可部署網站。",
+    "audience": "適合：希望先比較設計稿，再建立或改版網站的人",
+    "url": "https://github.com/google-labs-code/stitch-skills",
+    "linkLabel": "GitHub 專案與說明 ↗",
+    "prompt": "請先閱讀 Google Stitch Skills 的官方來源：https://github.com/google-labs-code/stitch-skills 。先確認 Stitch MCP 是否可用，依我的需求選擇設計生成或設計規範抽取能力；先提供方案與預覽，不擅自上傳私有程式、資料或憑證。若要轉為 Astro，另檢查元件、路由、RWD 與功能。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "taste-skill",
+    "category": "設計／藝術指導",
+    "title": "Taste Skill — 避免制式 AI 網頁",
+    "description": "用藝術指導、視覺參考與反覆檢查引導 AI 改善設計，讓排版、圖像與視覺節奏更有個性。",
+    "threshold": "門檻：可先閱讀設計指引；完整迭代需具備開發與瀏覽器能力，可能增加時間及 AI 額度。",
+    "audience": "適合：想探索不同美學方向、不想使用通用模板的人",
+    "url": "https://github.com/Leonxlnx/taste-skill",
+    "linkLabel": "GitHub 專案與說明 ↗",
+    "prompt": "請先閱讀 Taste Skill 的官方來源：https://github.com/Leonxlnx/taste-skill 。依我的品牌與參考圖選擇合適設計方向，先說明構圖、圖像及排版取捨，再提出局部預覽；不要一律套用同一種風格或無限制反覆修改。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "hallmark",
+    "category": "設計／去 AI 味",
+    "title": "Hallmark — 減少模板化設計痕跡",
+    "description": "針對 AI 生成介面常見的制式構圖與視覺套路，提供替代設計方向與風格指引。",
+    "threshold": "門檻：可先閱讀 Skill；完整使用依 AI 工具相容性而定。美感仍需依品牌及讀者判斷。",
+    "audience": "適合：想讓既有網站更有辨識度的人",
+    "url": "https://github.com/Nutlope/hallmark",
+    "linkLabel": "GitHub 專案與說明 ↗",
+    "prompt": "請先閱讀 Hallmark 的官方來源：https://github.com/Nutlope/hallmark 。先檢查我網站是否存在與品牌無關的通用卡片、裝飾、配色或排版套路，提出具體替代方案及理由；不要為反模板而犧牲可讀性或既有功能。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "impeccable",
+    "category": "設計／審查與精修",
+    "title": "Impeccable — 為網站做設計健檢",
+    "description": "透過設計評論、技術審查及精修指引，找出視覺層級、可用性、一致性與響應式問題。",
+    "threshold": "門檻：可先閱讀指引；完整 audit、critique、polish 等流程依工具及瀏覽器能力而定。",
+    "audience": "適合：初版完成後希望進行第二輪設計改善的人",
+    "url": "https://github.com/pbakaus/impeccable",
+    "linkLabel": "GitHub 專案與說明 ↗",
+    "prompt": "請先閱讀 Impeccable 的官方來源：https://github.com/pbakaus/impeccable 。先以 critique、audit 的思路檢查我指定頁面，提出有畫面證據的問題、嚴重程度與修正優先順序，再讓我選擇精修範圍；未實際測試不得宣稱通過。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "master-ui",
+    "category": "元件／跨框架設計",
+    "title": "Master UI — 用原生 HTML 建立介面",
+    "description": "提供可參考的元件、區塊、設計 tokens 與可供 AI 檢查的元件契約，適合快速原型及正式網站的介面設計。",
+    "threshold": "門檻：瀏覽免費參考即可；實作需檢查 Master CSS 或預編譯 CSS、互動腳本及既有樣式相容性。",
+    "audience": "適合：想找網站區塊或跨框架 UI 範例的人",
+    "url": "https://ui.master.co/tw/guide/introduction",
+    "linkLabel": "官方網站與說明 ↗",
+    "prompt": "請先閱讀 Master UI 的官方來源：https://ui.master.co/tw/guide/introduction 。依我選定的 Master UI 元件或區塊，先參考標記契約與行為說明，檢查 Astro 既有元件能否完成。若需新增依賴，先提出理由；靜態契約檢查不能取代瀏覽器驗證。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "fulldev-ui",
+    "category": "元件／內容版面",
+    "title": "Fulldev UI — 讓文章與網站內容更好看",
+    "description": "以 Astro 為優先的元件與區塊資源，適合比較 Hero、文章列表、內容區段及排版方式。",
+    "threshold": "門檻：可先瀏覽範例；實際採用需確認 Registry、Tailwind 與專案樣式相容性。",
+    "audience": "適合：部落格、知識網站與個人品牌網站主人",
+    "url": "https://ui.full.dev/astro/docs/introduction/",
+    "linkLabel": "官方網站與說明 ↗",
+    "prompt": "請先閱讀 Fulldev UI 的官方來源：https://ui.full.dev/astro/docs/introduction/ 。參考我指定的內容區塊，先比較 ATP 或我的網站是否已有相似元件，提出保留品牌 tokens 的原創組合；不直接安裝整套 Registry。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "bejamas-ui",
+    "category": "元件／設計系統",
+    "title": "Bejamas UI — 建立一致且可維護的元件",
+    "description": "Astro 原生 UI 元件庫，可參考由網站主人掌握原始碼、品牌樣式與互動元件的設計方式。",
+    "threshold": "門檻：實際整合涉及 Tailwind CSS v4 與元件工具鏈；先檢查相容性。",
+    "audience": "適合：希望不同頁面風格一致且容易維護的人",
+    "url": "https://ui.bejamas.com/docs/introduction",
+    "linkLabel": "官方網站與說明 ↗",
+    "prompt": "請先閱讀 Bejamas UI 的官方來源：https://ui.bejamas.com/docs/introduction 。參考 Bejamas UI 的元件與設計系統，檢查我既有 tokens、按鈕、表單與區塊，提出一致且可維護的修改建議，避免建立平行主題系統。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "webcore-ui",
+    "category": "元件／完整網站區塊",
+    "title": "WebcoreUI — 尋找完整的網站區塊",
+    "description": "瀏覽網站導覽、文章卡片、頁尾及常見互動區塊，依自己的內容需求挑選參考。",
+    "threshold": "門檻：實際套用需核對 Astro、樣式及 JS 依賴；免費與付費區塊條款不同。",
+    "audience": "適合：想比較不同網站內容排列與完整區塊的人",
+    "url": "https://webcoreui.dev/",
+    "linkLabel": "官方網站與說明 ↗",
+    "prompt": "請先閱讀 WebcoreUI 的官方來源：https://webcoreui.dev/ 。依我選定的 WebcoreUI 區塊比較現有網站元件，先提出可維護的 Astro 實作方案，確認授權、手機版與鍵盤操作，不照搬付費區塊。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "starwind-ui",
+    "category": "元件／互動功能",
+    "title": "Starwind UI — 讓網站互動更好用",
+    "description": "Astro 與原生 JavaScript 互動元件，適合參考下拉選單、對話框、分頁、表單與側邊選單。",
+    "threshold": "門檻：實際採用需核對 Tailwind CSS、CLI 與互動腳本；無障礙仍須實測。",
+    "audience": "適合：需要新增或改善網站互動功能的人",
+    "url": "https://starwind.dev/",
+    "linkLabel": "官方網站與說明 ↗",
+    "prompt": "請先閱讀 Starwind UI 的官方來源：https://starwind.dev/ 。依我指定的互動功能，先查現有元件及 Starwind 官方文件，提出最少依賴的實作；檢查鍵盤、焦點管理、觸控及手機版，不為單一功能引入整套元件庫。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "react-bits",
+    "category": "動效／互動元件",
+    "title": "React Bits — 探索更有特色的互動效果",
+    "description": "參考動畫文字、背景、卡片及互動元件，挑選有助品牌與閱讀的視覺效果。",
+    "threshold": "門檻：原生實作為 React；Astro 可評估局部整合或以 CSS／JS 改寫，注意依賴及授權。",
+    "audience": "適合：想讓首頁或作品集更有特色的人",
+    "url": "https://github.com/DavidHDev/react-bits",
+    "linkLabel": "GitHub 專案與說明 ↗",
+    "prompt": "請先閱讀 React Bits 的官方來源：https://github.com/DavidHDev/react-bits 。參考我指定的元件效果，先比較既有 Astro 特效能否完成；評估 React 與純 CSS／JS 方案的成本，保留 reduced-motion、手機降級與無 JS 可讀性。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "magic-ui",
+    "category": "動效／品牌首頁",
+    "title": "Magic UI — 尋找品牌首頁的動畫靈感",
+    "description": "提供 React、Tailwind 與 Motion 動效元件，以及首頁區塊與版型範例，可作為視覺參考。",
+    "threshold": "門檻：實作需評估 React、Tailwind、Motion 依賴；付費 Pro 資源另有條款。",
+    "audience": "適合：想改善品牌首頁、活動頁與視覺細節的人",
+    "url": "https://magicui.design/",
+    "linkLabel": "官方網站與說明 ↗",
+    "prompt": "請先閱讀 Magic UI 的官方來源：https://magicui.design/ 。參考我指定的 Magic UI 免費效果或區塊，說明它是否有助我的內容及閱讀動線，優先使用既有 Astro 能力；不要複製付費模板或擅自引入 React、Tailwind、Motion。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "speak-human-tw",
+    "category": "內容／繁中潤飾",
+    "title": "Speak Human TW — 讓網站文案更像自己",
+    "description": "針對台灣繁體中文的 AI 寫作痕跡、用語與標點進行潤飾，讓網站介紹與文章更自然。",
+    "threshold": "門檻：可先閱讀 Skill 作為文字指引；改寫後仍需本人確認語氣與事實。",
+    "audience": "適合：想減少制式行銷語氣或中國用語的網站主人",
+    "url": "https://github.com/Raymondhou0917/speak-human-tw",
+    "linkLabel": "GitHub 專案與說明 ↗",
+    "prompt": "請先閱讀 Speak Human TW 的官方來源：https://github.com/Raymondhou0917/speak-human-tw 。先了解我的原文、個人語氣及讀者，再依 Skill 潤飾繁中網站文案，保留事實、專有名詞與原意，逐項標出重要改寫，不虛構資訊。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "chrome-devtools-mcp",
+    "category": "維護／除錯與效能",
+    "title": "Chrome DevTools MCP — 找出網站問題的原因",
+    "description": "讓 AI 操作真實 Chrome，查看畫面、Console、網路請求與效能資訊，協助定位網站錯誤及載入問題。",
+    "threshold": "門檻：需相容 AI、Node.js 與 Chrome 環境；注意遙測、登入工作階段及資料權限。",
+    "audience": "適合：網站出現錯誤、載入慢或改版後想診斷的人",
+    "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+    "linkLabel": "GitHub 專案與說明 ↗",
+    "prompt": "請先閱讀 Chrome DevTools MCP 的官方來源：https://github.com/ChromeDevTools/chrome-devtools-mcp 。先確認是否有可用的 Chrome DevTools 工具及隔離測試瀏覽器，再檢查我指定的網站，提供 Console、Network、效能或截圖證據；不要接管私人登入工作階段、傳送敏感 URL 或提交真實交易，未測試請標明。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  }
+];
+const groups = [
+  {
+    "id": "design",
+    "title": "01｜網站架設與視覺設計",
+    "description": "先找到適合自己的設計方向，再挑選元件與動效；不需要同時使用所有設計 Skills。",
+    "sections": [
+      {
+        "id": "design-direction",
+        "title": "設計方向與規範",
+        "ids": [
+          "awesome-design-md",
+          "style-extractor",
+          "frontend-design",
+          "ui-ux-pro-max",
+          "gemini-frontend-design",
+          "stitch-skills"
+        ]
+      },
+      {
+        "id": "design-refinement",
+        "title": "去 AI 味與設計精修",
+        "ids": [
+          "taste-skill",
+          "hallmark",
+          "impeccable"
+        ]
+      },
+      {
+        "id": "design-components",
+        "title": "網站元件與區塊",
+        "ids": [
+          "master-ui",
+          "fulldev-ui",
+          "bejamas-ui",
+          "webcore-ui",
+          "starwind-ui"
+        ]
+      },
+      {
+        "id": "design-motion",
+        "title": "網頁動效與互動",
+        "ids": [
+          "kittenjam-motion",
+          "gsap-skills",
+          "react-bits",
+          "magic-ui"
+        ]
+      },
+      {
+        "id": "design-assets",
+        "title": "動態與立體素材",
+        "ids": [
+          "motion-design-skill",
+          "blender-skills"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "content",
+    "title": "02｜網站內容與品牌表達",
+    "description": "讓訪客理解你是誰、提供什麼與下一步可以做什麼。",
+    "ids": [
+      "copywriting",
+      "speak-human-tw"
+    ]
+  },
+  {
+    "id": "maintenance",
+    "title": "03｜網站測試與維護",
+    "description": "初版、改版與功能更新後，確認網站真的能正常使用。",
+    "ids": [
+      "webapp-testing",
+      "chrome-devtools-mcp"
+    ]
+  },
+  {
+    "id": "growth",
+    "title": "04｜網站優化與經營",
+    "description": "上線後逐步改善搜尋曝光與網站品質。",
+    "ids": [
+      "seo-coach",
+      "claude-seo"
+    ]
+  },
+  {
+    "id": "creative",
+    "title": "延伸探索｜網站的創作與應用",
+    "description": "這些不是架站、設計或維護的必經步驟，而是有額外內容創作需求時可探索的方向。",
+    "ids": [
+      "anatomy",
+      "algorithmic-art",
+      "canvas-design",
+      "remotion-skills"
+    ]
   }
 ];
 ---
@@ -45,7 +439,7 @@ const resources = [
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="robots" content="noindex" />
   <title>延伸資源｜AI 個人網站工作坊</title>
-  <meta name="description" content="網站上線後可選用的 AI 工具、Skills 與學習資源。" />
+  <meta name="description" content="依建站、設計、內容、測試、維護與延伸創作階段選用的 AI 資源。" />
   <style>
     :root{--bg:#f7f5f0;--ink:#272822;--green:#254e3d;--line:#d8ded4;--muted:#59635b}
     *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 system-ui,"Noto Sans TC",sans-serif}
@@ -54,13 +448,15 @@ const resources = [
     .tabs{display:flex;gap:9px;flex-wrap:wrap}.tabs a{border:1px solid var(--line);border-radius:7px;padding:6px 14px;text-decoration:none}.tabs [aria-current=page]{background:var(--green);color:white}
     main{max-width:1050px;margin:auto;padding:48px 24px 85px}h1{font:600 clamp(34px,5vw,54px)/1.25 Georgia,serif;margin:8px 0 12px}h2{line-height:1.35}
     .eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--green)}.lead{max-width:730px;font-size:18px}.muted{color:var(--muted)}
-    .resource-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:18px;margin-top:34px}
+    .resource-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:18px;margin-top:24px}
     .resource-card{display:flex;flex-direction:column;gap:12px;background:#fffefa;border:1px solid var(--line);border-radius:12px;padding:26px;min-width:0}
-    .resource-card h2,.resource-card p{margin:0}.resource-card :global(strong){background:#fff4e9;color:#b47848;padding:0 .25em;border-radius:4px}.resource-card h2{font-size:23px}
+    .resource-card h3,.resource-card h4,.resource-card p{margin:0}.resource-card :global(strong){background:#fff4e9;color:#b47848;padding:0 .25em;border-radius:4px}.resource-card h3,.resource-card h4{font-size:23px;line-height:1.35}
     .tag{align-self:flex-start;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px;color:var(--green)}
     .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:10px}
     .button{font:inherit;cursor:pointer;background:var(--green);color:white;text-decoration:none;border:1px solid var(--green);border-radius:7px;padding:9px 14px;display:inline-block}
     .button.alt{color:var(--green);background:white}.hint{margin-top:32px;padding:18px 21px;border-left:4px solid #ad7955;background:#fff4e9}
+    .stage-nav{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0}.stage-nav a{border:1px solid var(--line);border-radius:7px;padding:8px 12px;text-decoration:none;min-height:44px;display:flex;align-items:center}.resource-stage{margin-top:48px}.resource-stage>h2{margin:0 0 8px}.resource-stage>p{margin:0;max-width:730px}.creative-stage{border-top:1px solid var(--line);padding-top:32px;margin-top:64px}.actions .button{min-height:44px}.button:hover,.stage-nav a:hover{text-decoration:underline}
+    .resource-subgroup + .resource-subgroup{margin-top:32px}.subgroup-heading{font-size:18px;line-height:1.35;margin:24px 0 0;color:var(--green)}
     footer{padding:30px;text-align:center;border-top:1px solid var(--line)}
     @media(max-width:650px){main{padding:28px 19px 65px}.top{padding:14px 19px}}
   </style>
@@ -68,23 +464,33 @@ const resources = [
 <body>
 <WorkshopNav current="resources" />
 <main>
-  <p class="eyebrow">AFTER LAUNCH · OPTIONAL RESOURCES</p>
-  <h1>網站上線後，還能做些什麼？</h1>
-  <p class="lead">這裡收集適合網站經營者自行探索的 AI 工具與 Skill。它們都不是完成工作坊的必要條件，有需求時再使用即可。</p>
-  <div class="resource-grid">
-    {resources.map(resource => <article class="resource-card" id={resource.id}>
+  <p class="eyebrow">BUILD · DESIGN · MAINTAIN</p>
+  <h1>讓你的網站持續變得更好</h1>
+  <p class="lead">從架設、視覺設計、內容撰寫，到功能測試與上線後的經營，每個階段都有不同的 AI 工具與 Skills 可以協助你。這些資源都不是完成工作坊的必要條件，有需求時再使用即可。</p>
+  <nav class="stage-nav" aria-label="資源階段">
+    {groups.map(group => <a href={`#${group.id}`}>{group.title}</a>)}
+  </nav>
+  {groups.map(group => <section class:list={["resource-stage", {"creative-stage": group.id === "creative"}]} id={group.id} aria-labelledby={`${group.id}-heading`}>
+    <h2 id={`${group.id}-heading`}>{group.title}</h2>
+    <p class="muted">{group.description}</p>
+    {("sections" in group ? group.sections! : [{id: `${group.id}-cards`, title: "", ids: group.ids!}]).map(section => <div class="resource-subgroup" id={section.id}>
+    {section.title && <h3 class="subgroup-heading">{section.title}</h3>}
+    <div class="resource-grid">
+    {section.ids.map(id => resources.find(resource => resource.id === id)!).map(resource => <article class="resource-card" id={resource.id}>
       <span class="tag">{resource.category}</span>
-      <h2>{resource.title}</h2>
+      {section.title ? <h4>{resource.title}</h4> : <h3>{resource.title}</h3>}
       <p>{resource.description}</p>
       {resource.threshold && <p class="muted" set:html={resource.threshold} />}
       <p class="muted" set:html={resource.audience} />
       <div class="actions">
         <a class="button" href={resource.url} target="_blank" rel="noopener noreferrer">{resource.linkLabel ?? "GitHub 專案 ↗"}</a>
-        <a class="button alt" href={resource.docs} target="_blank" rel="noopener noreferrer">{resource.docsLabel ?? "繁體中文介紹 ↗"}</a>
+        {resource.docs && <a class="button alt" href={resource.docs} target="_blank" rel="noopener noreferrer">{resource.docsLabel ?? "繁體中文介紹 ↗"}</a>}
         <button class="button alt" type="button" data-copy={resource.id}>複製給 AI 的指令</button>
       </div>
     </article>)}
-  </div>
+    </div>
+    </div>)}
+  </section>)}
   <div class="hint">外部工具與 Skill 由原作者維護，版本、授權與功能可能變動。使用前請 AI 先核對來源、授權和必要權限；瀏覽靈感不代表需要安裝套件，也不必為了參考資源而重新部署網站。</div>
 </main>
 <footer>AI 個人網站工作坊 · <a href={base+'guide/'}>回建站指南</a></footer>
