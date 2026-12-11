@@ -156,20 +156,240 @@ const resources = [
     "url": "https://github.com/remotion-dev/skills",
     "linkLabel": "GitHub 專案與說明 ↗",
     "prompt": "請先閱讀 Remotion Skills 的官方來源：https://github.com/remotion-dev/skills 。先評估我的影音用途及目前 AI 是否能執行 Remotion，提出獨立影片模板構想，確認素材與商用授權、輸出格式及渲染成本。 先確認 AI 工具能力、來源授權、必要環境與權限；不要擅自安裝套件、改動網站或部署正式版本。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "awesome-design-md",
+    "category": "設計／風格參考",
+    "title": "Awesome DESIGN.md — 找到喜歡的設計語言",
+    "description": "瀏覽知名網站的設計分析文件，從色彩、字體、間距與元件規則挑選適合自己的參考方向。",
+    "threshold": "門檻：可先閱讀 Markdown；不需安裝。範例不是品牌官方授權或可直接複製的網站。",
+    "audience": "適合：不知道如何描述喜歡的網站風格的人",
+    "url": "https://github.com/VoltAgent/awesome-design-md",
+    "linkLabel": "GitHub 專案與說明 ↗",
+    "prompt": "請先閱讀 Awesome DESIGN.md 的官方來源：https://github.com/VoltAgent/awesome-design-md 。請依我選定的 DESIGN.md 分析色彩角色、字體、構圖與元件規則，再改寫成符合我品牌的設計指引；不要複製原品牌標誌、素材、文案或完整網站。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "style-extractor",
+    "category": "設計／參考網站分析",
+    "title": "Style Extractor — 把喜歡的網站風格說清楚",
+    "description": "分析參考網站的視覺語言，包括配色、版面、字型與動態細節，整理成 AI 可理解的設計參考。",
+    "threshold": "門檻：完整抽取依瀏覽器、腳本及可讀取的來源而定；只分析有權存取的頁面。",
+    "audience": "適合：有參考網站但不懂設計術語的人",
+    "url": "https://github.com/Lucent-Snow/style-extractor",
+    "linkLabel": "GitHub 專案與說明 ↗",
+    "prompt": "請先閱讀 Style Extractor 的官方來源：https://github.com/Lucent-Snow/style-extractor 。分析我提供的公開或獲授權網站，區分實際觀察與推測，整理可借鑑的設計原則及自己的品牌方案，不複製原站資產或業務邏輯。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "gemini-frontend-design",
+    "category": "設計／首屏與構圖",
+    "title": "Gemini Frontend Design — 從主視覺開始設計",
+    "description": "Google Gemini DemoLab 的前端設計指引，著重視覺方向、首頁首屏、排版、圖像及實際畫面檢查。",
+    "threshold": "門檻：先閱讀官方 Skill；完整流程取決於 AI 的程式、圖像及瀏覽器能力。",
+    "audience": "適合：想改善首頁構圖與整體視覺的人",
+    "url": "https://github.com/google-gemini/demolab",
+    "linkLabel": "GitHub 專案與說明 ↗",
+    "prompt": "請先閱讀 Gemini Frontend Design 的官方來源：https://github.com/google-gemini/demolab 。請找出官方 gemini-frontend-design Skill，依我的網站定位提出有明確主視覺與閱讀順序的設計方向，檢查桌面與手機畫面，未實際渲染就標明未測試。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "stitch-skills",
+    "category": "設計／原型與設計規範",
+    "title": "Google Stitch Skills — 從設計稿走向網站",
+    "description": "透過 Stitch 設計工作流程探索介面原型、整理 DESIGN.md，或從現有前端萃取設計規範供後續修改。",
+    "threshold": "門檻：完整流程需 Stitch MCP、適用帳號及工具環境；生成設計稿不等於可部署網站。",
+    "audience": "適合：希望先比較設計稿，再建立或改版網站的人",
+    "url": "https://github.com/google-labs-code/stitch-skills",
+    "linkLabel": "GitHub 專案與說明 ↗",
+    "prompt": "請先閱讀 Google Stitch Skills 的官方來源：https://github.com/google-labs-code/stitch-skills 。先確認 Stitch MCP 是否可用，依我的需求選擇設計生成或設計規範抽取能力；先提供方案與預覽，不擅自上傳私有程式、資料或憑證。若要轉為 Astro，另檢查元件、路由、RWD 與功能。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "taste-skill",
+    "category": "設計／藝術指導",
+    "title": "Taste Skill — 避免制式 AI 網頁",
+    "description": "用藝術指導、視覺參考與反覆檢查引導 AI 改善設計，讓排版、圖像與視覺節奏更有個性。",
+    "threshold": "門檻：可先閱讀設計指引；完整迭代需具備開發與瀏覽器能力，可能增加時間及 AI 額度。",
+    "audience": "適合：想探索不同美學方向、不想使用通用模板的人",
+    "url": "https://github.com/Leonxlnx/taste-skill",
+    "linkLabel": "GitHub 專案與說明 ↗",
+    "prompt": "請先閱讀 Taste Skill 的官方來源：https://github.com/Leonxlnx/taste-skill 。依我的品牌與參考圖選擇合適設計方向，先說明構圖、圖像及排版取捨，再提出局部預覽；不要一律套用同一種風格或無限制反覆修改。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "hallmark",
+    "category": "設計／去 AI 味",
+    "title": "Hallmark — 減少模板化設計痕跡",
+    "description": "針對 AI 生成介面常見的制式構圖與視覺套路，提供替代設計方向與風格指引。",
+    "threshold": "門檻：可先閱讀 Skill；完整使用依 AI 工具相容性而定。美感仍需依品牌及讀者判斷。",
+    "audience": "適合：想讓既有網站更有辨識度的人",
+    "url": "https://github.com/Nutlope/hallmark",
+    "linkLabel": "GitHub 專案與說明 ↗",
+    "prompt": "請先閱讀 Hallmark 的官方來源：https://github.com/Nutlope/hallmark 。先檢查我網站是否存在與品牌無關的通用卡片、裝飾、配色或排版套路，提出具體替代方案及理由；不要為反模板而犧牲可讀性或既有功能。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "impeccable",
+    "category": "設計／審查與精修",
+    "title": "Impeccable — 為網站做設計健檢",
+    "description": "透過設計評論、技術審查及精修指引，找出視覺層級、可用性、一致性與響應式問題。",
+    "threshold": "門檻：可先閱讀指引；完整 audit、critique、polish 等流程依工具及瀏覽器能力而定。",
+    "audience": "適合：初版完成後希望進行第二輪設計改善的人",
+    "url": "https://github.com/pbakaus/impeccable",
+    "linkLabel": "GitHub 專案與說明 ↗",
+    "prompt": "請先閱讀 Impeccable 的官方來源：https://github.com/pbakaus/impeccable 。先以 critique、audit 的思路檢查我指定頁面，提出有畫面證據的問題、嚴重程度與修正優先順序，再讓我選擇精修範圍；未實際測試不得宣稱通過。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "master-ui",
+    "category": "元件／跨框架設計",
+    "title": "Master UI — 用原生 HTML 建立介面",
+    "description": "提供可參考的元件、區塊、設計 tokens 與可供 AI 檢查的元件契約，適合快速原型及正式網站的介面設計。",
+    "threshold": "門檻：瀏覽免費參考即可；實作需檢查 Master CSS 或預編譯 CSS、互動腳本及既有樣式相容性。",
+    "audience": "適合：想找網站區塊或跨框架 UI 範例的人",
+    "url": "https://ui.master.co/tw/guide/introduction",
+    "linkLabel": "官方網站與說明 ↗",
+    "prompt": "請先閱讀 Master UI 的官方來源：https://ui.master.co/tw/guide/introduction 。依我選定的 Master UI 元件或區塊，先參考標記契約與行為說明，檢查 Astro 既有元件能否完成。若需新增依賴，先提出理由；靜態契約檢查不能取代瀏覽器驗證。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "fulldev-ui",
+    "category": "元件／內容版面",
+    "title": "Fulldev UI — 讓文章與網站內容更好看",
+    "description": "以 Astro 為優先的元件與區塊資源，適合比較 Hero、文章列表、內容區段及排版方式。",
+    "threshold": "門檻：可先瀏覽範例；實際採用需確認 Registry、Tailwind 與專案樣式相容性。",
+    "audience": "適合：部落格、知識網站與個人品牌網站主人",
+    "url": "https://ui.full.dev/astro/docs/introduction/",
+    "linkLabel": "官方網站與說明 ↗",
+    "prompt": "請先閱讀 Fulldev UI 的官方來源：https://ui.full.dev/astro/docs/introduction/ 。參考我指定的內容區塊，先比較 ATP 或我的網站是否已有相似元件，提出保留品牌 tokens 的原創組合；不直接安裝整套 Registry。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "bejamas-ui",
+    "category": "元件／設計系統",
+    "title": "Bejamas UI — 建立一致且可維護的元件",
+    "description": "Astro 原生 UI 元件庫，可參考由網站主人掌握原始碼、品牌樣式與互動元件的設計方式。",
+    "threshold": "門檻：實際整合涉及 Tailwind CSS v4 與元件工具鏈；先檢查相容性。",
+    "audience": "適合：希望不同頁面風格一致且容易維護的人",
+    "url": "https://ui.bejamas.com/docs/introduction",
+    "linkLabel": "官方網站與說明 ↗",
+    "prompt": "請先閱讀 Bejamas UI 的官方來源：https://ui.bejamas.com/docs/introduction 。參考 Bejamas UI 的元件與設計系統，檢查我既有 tokens、按鈕、表單與區塊，提出一致且可維護的修改建議，避免建立平行主題系統。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "webcore-ui",
+    "category": "元件／完整網站區塊",
+    "title": "WebcoreUI — 尋找完整的網站區塊",
+    "description": "瀏覽網站導覽、文章卡片、頁尾及常見互動區塊，依自己的內容需求挑選參考。",
+    "threshold": "門檻：實際套用需核對 Astro、樣式及 JS 依賴；免費與付費區塊條款不同。",
+    "audience": "適合：想比較不同網站內容排列與完整區塊的人",
+    "url": "https://webcoreui.dev/",
+    "linkLabel": "官方網站與說明 ↗",
+    "prompt": "請先閱讀 WebcoreUI 的官方來源：https://webcoreui.dev/ 。依我選定的 WebcoreUI 區塊比較現有網站元件，先提出可維護的 Astro 實作方案，確認授權、手機版與鍵盤操作，不照搬付費區塊。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "starwind-ui",
+    "category": "元件／互動功能",
+    "title": "Starwind UI — 讓網站互動更好用",
+    "description": "Astro 與原生 JavaScript 互動元件，適合參考下拉選單、對話框、分頁、表單與側邊選單。",
+    "threshold": "門檻：實際採用需核對 Tailwind CSS、CLI 與互動腳本；無障礙仍須實測。",
+    "audience": "適合：需要新增或改善網站互動功能的人",
+    "url": "https://starwind.dev/",
+    "linkLabel": "官方網站與說明 ↗",
+    "prompt": "請先閱讀 Starwind UI 的官方來源：https://starwind.dev/ 。依我指定的互動功能，先查現有元件及 Starwind 官方文件，提出最少依賴的實作；檢查鍵盤、焦點管理、觸控及手機版，不為單一功能引入整套元件庫。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "react-bits",
+    "category": "動效／互動元件",
+    "title": "React Bits — 探索更有特色的互動效果",
+    "description": "參考動畫文字、背景、卡片及互動元件，挑選有助品牌與閱讀的視覺效果。",
+    "threshold": "門檻：原生實作為 React；Astro 可評估局部整合或以 CSS／JS 改寫，注意依賴及授權。",
+    "audience": "適合：想讓首頁或作品集更有特色的人",
+    "url": "https://github.com/DavidHDev/react-bits",
+    "linkLabel": "GitHub 專案與說明 ↗",
+    "prompt": "請先閱讀 React Bits 的官方來源：https://github.com/DavidHDev/react-bits 。參考我指定的元件效果，先比較既有 Astro 特效能否完成；評估 React 與純 CSS／JS 方案的成本，保留 reduced-motion、手機降級與無 JS 可讀性。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "magic-ui",
+    "category": "動效／品牌首頁",
+    "title": "Magic UI — 尋找品牌首頁的動畫靈感",
+    "description": "提供 React、Tailwind 與 Motion 動效元件，以及首頁區塊與版型範例，可作為視覺參考。",
+    "threshold": "門檻：實作需評估 React、Tailwind、Motion 依賴；付費 Pro 資源另有條款。",
+    "audience": "適合：想改善品牌首頁、活動頁與視覺細節的人",
+    "url": "https://magicui.design/",
+    "linkLabel": "官方網站與說明 ↗",
+    "prompt": "請先閱讀 Magic UI 的官方來源：https://magicui.design/ 。參考我指定的 Magic UI 免費效果或區塊，說明它是否有助我的內容及閱讀動線，優先使用既有 Astro 能力；不要複製付費模板或擅自引入 React、Tailwind、Motion。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "speak-human-tw",
+    "category": "內容／繁中潤飾",
+    "title": "Speak Human TW — 讓網站文案更像自己",
+    "description": "針對台灣繁體中文的 AI 寫作痕跡、用語與標點進行潤飾，讓網站介紹與文章更自然。",
+    "threshold": "門檻：可先閱讀 Skill 作為文字指引；改寫後仍需本人確認語氣與事實。",
+    "audience": "適合：想減少制式行銷語氣或中國用語的網站主人",
+    "url": "https://github.com/Raymondhou0917/speak-human-tw",
+    "linkLabel": "GitHub 專案與說明 ↗",
+    "prompt": "請先閱讀 Speak Human TW 的官方來源：https://github.com/Raymondhou0917/speak-human-tw 。先了解我的原文、個人語氣及讀者，再依 Skill 潤飾繁中網站文案，保留事實、專有名詞與原意，逐項標出重要改寫，不虛構資訊。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
+  },
+  {
+    "id": "chrome-devtools-mcp",
+    "category": "維護／除錯與效能",
+    "title": "Chrome DevTools MCP — 找出網站問題的原因",
+    "description": "讓 AI 操作真實 Chrome，查看畫面、Console、網路請求與效能資訊，協助定位網站錯誤及載入問題。",
+    "threshold": "門檻：需相容 AI、Node.js 與 Chrome 環境；注意遙測、登入工作階段及資料權限。",
+    "audience": "適合：網站出現錯誤、載入慢或改版後想診斷的人",
+    "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+    "linkLabel": "GitHub 專案與說明 ↗",
+    "prompt": "請先閱讀 Chrome DevTools MCP 的官方來源：https://github.com/ChromeDevTools/chrome-devtools-mcp 。先確認是否有可用的 Chrome DevTools 工具及隔離測試瀏覽器，再檢查我指定的網站，提供 Console、Network、效能或截圖證據；不要接管私人登入工作階段、傳送敏感 URL 或提交真實交易，未測試請標明。 先確認來源授權、AI 工具能力及必要權限；不要擅自安裝套件或修改正式網站。任何網站修改先走 Branch 與 PR，由我確認後再合併。"
   }
 ];
 const groups = [
   {
     "id": "design",
     "title": "01｜網站架設與視覺設計",
-    "description": "從初版建站、視覺改版到動效與品牌素材，依需求選擇。",
-    "ids": [
-      "frontend-design",
-      "ui-ux-pro-max",
-      "kittenjam-motion",
-      "gsap-skills",
-      "motion-design-skill",
-      "blender-skills"
+    "description": "先找到適合自己的設計方向，再挑選元件與動效；不需要同時使用所有設計 Skills。",
+    "sections": [
+      {
+        "id": "design-direction",
+        "title": "設計方向與規範",
+        "ids": [
+          "awesome-design-md",
+          "style-extractor",
+          "frontend-design",
+          "ui-ux-pro-max",
+          "gemini-frontend-design",
+          "stitch-skills"
+        ]
+      },
+      {
+        "id": "design-refinement",
+        "title": "去 AI 味與設計精修",
+        "ids": [
+          "taste-skill",
+          "hallmark",
+          "impeccable"
+        ]
+      },
+      {
+        "id": "design-components",
+        "title": "網站元件與區塊",
+        "ids": [
+          "master-ui",
+          "fulldev-ui",
+          "bejamas-ui",
+          "webcore-ui",
+          "starwind-ui"
+        ]
+      },
+      {
+        "id": "design-motion",
+        "title": "網頁動效與互動",
+        "ids": [
+          "kittenjam-motion",
+          "gsap-skills",
+          "react-bits",
+          "magic-ui"
+        ]
+      },
+      {
+        "id": "design-assets",
+        "title": "動態與立體素材",
+        "ids": [
+          "motion-design-skill",
+          "blender-skills"
+        ]
+      }
     ]
   },
   {
@@ -177,7 +397,8 @@ const groups = [
     "title": "02｜網站內容與品牌表達",
     "description": "讓訪客理解你是誰、提供什麼與下一步可以做什麼。",
     "ids": [
-      "copywriting"
+      "copywriting",
+      "speak-human-tw"
     ]
   },
   {
@@ -185,7 +406,8 @@ const groups = [
     "title": "03｜網站測試與維護",
     "description": "初版、改版與功能更新後，確認網站真的能正常使用。",
     "ids": [
-      "webapp-testing"
+      "webapp-testing",
+      "chrome-devtools-mcp"
     ]
   },
   {
@@ -228,12 +450,13 @@ const groups = [
     .eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--green)}.lead{max-width:730px;font-size:18px}.muted{color:var(--muted)}
     .resource-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:18px;margin-top:24px}
     .resource-card{display:flex;flex-direction:column;gap:12px;background:#fffefa;border:1px solid var(--line);border-radius:12px;padding:26px;min-width:0}
-    .resource-card h3,.resource-card p{margin:0}.resource-card :global(strong){background:#fff4e9;color:#b47848;padding:0 .25em;border-radius:4px}.resource-card h3{font-size:23px}
+    .resource-card h3,.resource-card h4,.resource-card p{margin:0}.resource-card :global(strong){background:#fff4e9;color:#b47848;padding:0 .25em;border-radius:4px}.resource-card h3,.resource-card h4{font-size:23px;line-height:1.35}
     .tag{align-self:flex-start;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px;color:var(--green)}
     .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:10px}
     .button{font:inherit;cursor:pointer;background:var(--green);color:white;text-decoration:none;border:1px solid var(--green);border-radius:7px;padding:9px 14px;display:inline-block}
     .button.alt{color:var(--green);background:white}.hint{margin-top:32px;padding:18px 21px;border-left:4px solid #ad7955;background:#fff4e9}
     .stage-nav{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0}.stage-nav a{border:1px solid var(--line);border-radius:7px;padding:8px 12px;text-decoration:none;min-height:44px;display:flex;align-items:center}.resource-stage{margin-top:48px}.resource-stage>h2{margin:0 0 8px}.resource-stage>p{margin:0;max-width:730px}.creative-stage{border-top:1px solid var(--line);padding-top:32px;margin-top:64px}.actions .button{min-height:44px}.button:hover,.stage-nav a:hover{text-decoration:underline}
+    .resource-subgroup + .resource-subgroup{margin-top:32px}.subgroup-heading{font-size:18px;line-height:1.35;margin:24px 0 0;color:var(--green)}
     footer{padding:30px;text-align:center;border-top:1px solid var(--line)}
     @media(max-width:650px){main{padding:28px 19px 65px}.top{padding:14px 19px}}
   </style>
@@ -250,10 +473,12 @@ const groups = [
   {groups.map(group => <section class:list={["resource-stage", {"creative-stage": group.id === "creative"}]} id={group.id} aria-labelledby={`${group.id}-heading`}>
     <h2 id={`${group.id}-heading`}>{group.title}</h2>
     <p class="muted">{group.description}</p>
+    {("sections" in group ? group.sections! : [{id: `${group.id}-cards`, title: "", ids: group.ids!}]).map(section => <div class="resource-subgroup" id={section.id}>
+    {section.title && <h3 class="subgroup-heading">{section.title}</h3>}
     <div class="resource-grid">
-    {group.ids.map(id => resources.find(resource => resource.id === id)!).map(resource => <article class="resource-card" id={resource.id}>
+    {section.ids.map(id => resources.find(resource => resource.id === id)!).map(resource => <article class="resource-card" id={resource.id}>
       <span class="tag">{resource.category}</span>
-      <h3>{resource.title}</h3>
+      {section.title ? <h4>{resource.title}</h4> : <h3>{resource.title}</h3>}
       <p>{resource.description}</p>
       {resource.threshold && <p class="muted" set:html={resource.threshold} />}
       <p class="muted" set:html={resource.audience} />
@@ -264,6 +489,7 @@ const groups = [
       </div>
     </article>)}
     </div>
+    </div>)}
   </section>)}
   <div class="hint">外部工具與 Skill 由原作者維護，版本、授權與功能可能變動。使用前請 AI 先核對來源、授權和必要權限；瀏覽靈感不代表需要安裝套件，也不必為了參考資源而重新部署網站。</div>
 </main>
