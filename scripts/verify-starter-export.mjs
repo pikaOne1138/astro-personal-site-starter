@@ -10,6 +10,7 @@ import {checkShellSource,checkPrototypeSource,checkShellRuntime,selfTestShellRun
 import {auditDist,assertShellVars} from './audit-shell-vars.mjs';
 import {auditSite,assertCssResolutionClean,selfTestCssResolution} from './audit-css-resolution.mjs';
 import {dependencySource} from './dependency-baseline.mjs';
+import {assertDependencyLock} from './check-dependency-lock.mjs';
 await selfTestShellRuntime();
 await selfTestCssResolution();
 const root=mkdtempSync(join(tmpdir(),'astro-starter-test-'));
@@ -24,6 +25,7 @@ function assertStudentContext(site,expectedSlug){
  const pkg=JSON.parse(readFileSync(join(site,'package.json'),'utf8'));
  if(!pkg.scripts['qa:responsive']||!pkg.devDependencies?.playwright)throw Error('Student export missing portable Playwright QA: '+expectedSlug);
  if(pkg.dependencies?.astro!==dependencySource.dependencies.astro||pkg.overrides?.vite!==dependencySource.overrides.vite)throw Error('Student export dependency baseline mismatch: '+expectedSlug);
+ assertDependencyLock(site);
  const qaScript=readFileSync(join(site,'scripts/qa-student-responsive.mjs'),'utf8');
  if(!qaScript.includes('PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH'))throw Error('Student export missing Chromium path override: '+expectedSlug);
  const readme=readFileSync(join(site,'README.md'),'utf8');
@@ -329,7 +331,7 @@ try{
     if(kind==='knowledge'&&!existsSync(join(site,'src/pages/articles/index.astro')))throw Error('Knowledge articles missing');
     if(kind==='helper'&&existsSync(join(site,'src/pages/articles/index.astro')))throw Error('Unexpected helper articles route');
     if(process.env.FULL_STARTER_BUILD==='1'){
-      execFileSync('npm',['install','--no-audit','--no-fund'],{cwd:site,stdio:'inherit'});
+      execFileSync('npm',['ci','--no-audit','--no-fund'],{cwd:site,stdio:'inherit'});
       execFileSync('npm',['run','build'],{cwd:site,stdio:'inherit'});
       execFileSync('npm',['run','verify'],{cwd:site,stdio:'inherit'});
       // Run the same portable browser checker students receive, on both representative types.
@@ -428,7 +430,7 @@ try{
       if(!service.includes("family==='"+slug+"'"))throw Error('No dedicated helper service DOM for '+slug);
     }
     if(process.env.FULL_STARTER_BUILD==='1'){
-      execFileSync('npm',['install','--no-audit','--no-fund'],{cwd:site,stdio:'inherit'});
+      execFileSync('npm',['ci','--no-audit','--no-fund'],{cwd:site,stdio:'inherit'});
       execFileSync('npm',['run','build'],{cwd:site,stdio:'inherit'});
       execFileSync('npm',['run','verify'],{cwd:site,stdio:'inherit'});
       await captureStudentSite(slug,kind,site);
@@ -501,7 +503,7 @@ try{
     assertStudentContext(site,JSON.parse(readFileSync(filename,'utf8')).layoutSlug);
     writeFileSync(join(site,'src/content/articles/qa-helper-note.md'),['---','title: QA 服務者公開文章','description: 文章系統驗證資料，不代表專業建議。','publishedAt: 2026-10-14','draft: false','---','這是知識與服務網站共用文章功能的驗證。'].join('\n'));
     writeFileSync(join(site,'src/content/articles/qa-helper-draft.md'),['---','title: QA 未公開草稿','description: 不得公開','publishedAt: 2026-10-14','draft: true','---','不可公開。'].join('\n'));
-    execFileSync('npm',['install','--no-audit','--no-fund'],{cwd:site,stdio:'inherit'});
+    execFileSync('npm',['ci','--no-audit','--no-fund'],{cwd:site,stdio:'inherit'});
     execFileSync('npm',['run','build'],{cwd:site,stdio:'inherit'});
     execFileSync('npm',['run','verify'],{cwd:site,stdio:'inherit'});
     const html=readFileSync(join(site,'dist/articles/index.html'),'utf8');
@@ -545,7 +547,7 @@ try{
       writeFileSync(join(dir,'hidden-note.md'),note('QA 隱藏文章',true,'QA 草稿不得公開'));
     }
     const build=()=>execFileSync('npm',['run','build'],{cwd:site,stdio:'inherit'});
-    execFileSync('npm',['install','--no-audit','--no-fund'],{cwd:site,stdio:'inherit'});build();
+    execFileSync('npm',['ci','--no-audit','--no-fund'],{cwd:site,stdio:'inherit'});build();
     execFileSync('npm',['run','verify'],{cwd:site,stdio:'inherit'});
     checkShellSource(site);
     await auditSite(site,{label:'shell:'+slug});
@@ -625,7 +627,7 @@ try{
     execFileSync(process.execPath,['scripts/export-starter.mjs',fixture,site,'--require-assembled'],{stdio:'inherit'});
     assertStudentContext(site,JSON.parse(readFileSync(fixture,'utf8')).layoutSlug);
     for(const path of ['images/brand-logo.png','images/hero-image.png'])if(!existsSync(join(site,'public',path)))throw Error('Owned uploaded image not copied: '+slug+' '+path);
-    execFileSync('npm',['install','--no-audit','--no-fund'],{cwd:site,stdio:'inherit'});
+    execFileSync('npm',['ci','--no-audit','--no-fund'],{cwd:site,stdio:'inherit'});
     execFileSync('npm',['run','build'],{cwd:site,stdio:'inherit'});
     await captureStudentSite(slug,kind,site,{variant:'owned-landscape',routes:['','about/'],imageCheck:{fit:'cover',position:'50% 0%',heading:Object.keys(headingFields[slug]).length>0}});
     const file=join(site,'site.config.json'),settings=JSON.parse(readFileSync(file,'utf8'));settings.brand.imageFit='contain';settings.brand.imagePosition='bottom';writeFileSync(file,JSON.stringify(settings));

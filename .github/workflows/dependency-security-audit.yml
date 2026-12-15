@@ -10,6 +10,8 @@ on:
       - 'scripts/student-project-context.mjs'
       - 'scripts/student-package-lock.json'
       - 'scripts/check-dependency-lock.mjs'
+      - 'scripts/audit-student-dependencies.mjs'
+      - 'scripts/build-student-pack.mjs'
       - '.github/workflows/dependency-security-audit.yml'
   workflow_dispatch:
   schedule:
@@ -24,22 +26,26 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Resolve baseline lockfiles (temporary PR preparation)
-        run: node scripts/resolve-baseline-locks.mjs
       - name: Check locked dependency baseline
         run: |
           node scripts/check-dependency-lock.mjs .
       - name: Install and build for Astro compatibility
         run: |
           npm ci --no-audit --no-fund
+          npm ls astro vite --all
           npm run test:student-safety
           npm run build
       - name: Audit dependencies (block high and critical)
         run: npm audit --audit-level=high --json > npm-audit.json
+      - name: Audit actual exported student dependencies
+        if: always()
+        run: node scripts/audit-student-dependencies.mjs
       - name: Upload report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: npm-audit-report
-          path: npm-audit.json
+          path: |
+            npm-audit.json
+            npm-audit-student.json
           if-no-files-found: warn

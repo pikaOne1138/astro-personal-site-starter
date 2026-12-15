@@ -6,7 +6,7 @@ import {getLayoutDefinition} from '../src/data/layout-assembly/definitions.mjs';
 import {checkStartRecordFile} from './check-start-record.mjs';
 import {themeCss} from './theme-css.mjs';
 import {writeDesignBaseline} from './design-scan.mjs';
-import {applyDependencyBaseline} from './dependency-baseline.mjs';
+import {applyDependencyBaseline,dependencySource} from './dependency-baseline.mjs';
 const [input,dest]=process.argv.slice(2);
 if(!input||!dest)throw Error('Usage: node scripts/export-starter.mjs plan.json output-dir');
 // G-00: first-time assembly needs a confirmation record. Route B may omit the flag (the downloaded Site Brief is its basis); routes A and C pass the record file. Maintenance of an existing site never runs the exporter.
@@ -153,7 +153,7 @@ assets['.github/workflows/deploy.yml']=[
 '      - uses: actions/setup-node@v4',
 '        with:',
 '          node-version: "22"',
-'      - run: npm install',
+'      - run: npm ci',
 '      - id: pages',
 '        uses: actions/configure-pages@v5',
 '      - run: npm run build',
@@ -191,7 +191,8 @@ assets['.github/workflows/pr-check.yml']=[
 '      - uses: actions/setup-node@v4',
 '        with:',
 '          node-version: "22"',
-'      - run: npm install --no-audit --no-fund',
+'      - run: npm ci --no-audit --no-fund',
+'      - run: npm audit --audit-level=high',
 '      - name: Prove learner validators reject known-bad output',
 '        run: npm run test:regressions',
 '      - run: npm run build',
@@ -289,7 +290,7 @@ pkg.scripts.preflight='node scripts/preflight.mjs';
 pkg.scripts['verify:release']='node scripts/verify-release-readiness.mjs .';
 pkg.scripts['test:release']='node scripts/test-release-readiness.mjs';
 pkg.scripts['test:regressions']='node scripts/test-generated-link-audit.mjs && node scripts/test-site-output-regressions.mjs && node scripts/test-release-readiness.mjs';
-pkg.devDependencies={...pkg.devDependencies,pagefind:'^1.5.0'};
+pkg.devDependencies={...pkg.devDependencies,pagefind:dependencySource.devDependencies.pagefind};
 assets['package.json']=JSON.stringify(pkg,null,2)+'\n';
 // Export the actual selected homepage adapter as independent source, not a generic homepage with a layout class.
 if(hasAssemblyAdapter){
@@ -344,6 +345,7 @@ pkg.scripts['sync:theme']='node scripts/theme-css.mjs';
 pkg.scripts.predev='node scripts/theme-css.mjs';
 pkg.scripts.prebuild='node scripts/theme-css.mjs';
 assets['package.json']=JSON.stringify(pkg,null,2)+'\n';
+assets['package-lock.json']=readFileSync(new URL('./student-package-lock.json',import.meta.url),'utf8');
 for(const [path,body] of Object.entries(assets)){
   if(path.startsWith('src/pages/articles/')&&!nav.some(x=>x.id==='articles'))continue;
   // 主題輸入與語意 Token 已移到 public/theme.css（由 site.config.json 產生）與 public/tokens.css；site.css 不再自帶 :root 色票。

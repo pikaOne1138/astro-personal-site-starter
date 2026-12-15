@@ -1,8 +1,13 @@
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
 export function assertDependencyLock(dir='.'){
  const read=name=>JSON.parse(readFileSync(resolve(dir,name),'utf8'));
  const pkg=read('package.json'), lock=read('package-lock.json');
+ for(const key of ['dependencies','devDependencies']){
+  const sorted=obj=>JSON.stringify(Object.entries(obj??{}).sort());
+  if(sorted(pkg[key])!==sorted(lock.packages?.['']?.[key]))throw Error('Lock manifest mismatch: '+key);
+ }
  const minimum=pkg.overrides?.vite?.match(/^\^(\d+)\.(\d+)\.(\d+)$/);
  if(!minimum)throw Error('Missing bounded Vite baseline');
  const floor=minimum.slice(1).map(Number);
@@ -19,4 +24,4 @@ export function assertDependencyLock(dir='.'){
  }
  console.log('Dependency versions:',JSON.stringify({astro:astros.map(([path,v])=>({path,version:v.version})),vite:vites.map(([path,v])=>({path,version:v.version}))}));
 }
-assertDependencyLock(process.argv[2]||'.');
+if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)assertDependencyLock(process.argv[2]||'.');

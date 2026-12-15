@@ -45,6 +45,8 @@ for (const path of [
   'scripts/qa-student-responsive.mjs',
   'scripts/export-starter.mjs',
   'scripts/dependency-baseline.mjs',
+  'scripts/student-package-lock.json',
+  'scripts/check-dependency-lock.mjs',
   'scripts/theme-css.mjs',
   'scripts/design-scan.mjs',
   'scripts/check-start-record.mjs',
