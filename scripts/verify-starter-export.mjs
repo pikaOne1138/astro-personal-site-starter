@@ -9,6 +9,7 @@ import expansion from '../src/data/layout-assembly/expansion-directions.json' wi
 import {checkShellSource,checkPrototypeSource,checkShellRuntime,selfTestShellRuntime} from './shell-token-check.mjs';
 import {auditDist,assertShellVars} from './audit-shell-vars.mjs';
 import {auditSite,assertCssResolutionClean,selfTestCssResolution} from './audit-css-resolution.mjs';
+import {dependencySource} from './dependency-baseline.mjs';
 await selfTestShellRuntime();
 await selfTestCssResolution();
 const root=mkdtempSync(join(tmpdir(),'astro-starter-test-'));
@@ -22,7 +23,7 @@ function assertStudentContext(site,expectedSlug){
  execFileSync(process.execPath,[join(site,'scripts/check-project-context.mjs'),site],{stdio:'pipe'});
  const pkg=JSON.parse(readFileSync(join(site,'package.json'),'utf8'));
  if(!pkg.scripts['qa:responsive']||!pkg.devDependencies?.playwright)throw Error('Student export missing portable Playwright QA: '+expectedSlug);
- if(pkg.dependencies?.astro!=='^7.4.11')throw Error('Student export must use patched Astro 7: '+expectedSlug+' got '+pkg.dependencies?.astro);
+ if(pkg.dependencies?.astro!==dependencySource.dependencies.astro||pkg.overrides?.vite!==dependencySource.overrides.vite)throw Error('Student export dependency baseline mismatch: '+expectedSlug);
  const qaScript=readFileSync(join(site,'scripts/qa-student-responsive.mjs'),'utf8');
  if(!qaScript.includes('PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH'))throw Error('Student export missing Chromium path override: '+expectedSlug);
  const readme=readFileSync(join(site,'README.md'),'utf8');

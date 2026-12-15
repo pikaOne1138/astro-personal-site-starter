@@ -5,6 +5,11 @@ on:
       - 'package.json'
       - 'package-lock.json'
       - 'npm-shrinkwrap.json'
+      - 'scripts/dependency-baseline.mjs'
+      - 'scripts/export-starter.mjs'
+      - 'scripts/student-project-context.mjs'
+      - 'scripts/student-package-lock.json'
+      - 'scripts/check-dependency-lock.mjs'
       - '.github/workflows/dependency-security-audit.yml'
   workflow_dispatch:
   schedule:
@@ -19,20 +24,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Generate audit-only lockfile when absent
+      - name: Resolve baseline lockfiles (temporary PR preparation)
+        run: node scripts/resolve-baseline-locks.mjs
+      - name: Check locked dependency baseline
         run: |
-          if [ ! -f package-lock.json ]; then
-            npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-          fi
+          node scripts/check-dependency-lock.mjs .
       - name: Install and build for Astro compatibility
         run: |
-          npm install --no-audit --no-fund
+          npm ci --no-audit --no-fund
           npm run test:student-safety
           npm run build
-      - name: Audit dependencies (nonblocking until triage)
-        run: |
-          npm audit --json > npm-audit.json || true
-          node -e "const a=require('./npm-audit.json'); console.log(JSON.stringify(a.metadata?.vulnerabilities || {}, null, 2));"
+      - name: Audit dependencies (block high and critical)
+        run: npm audit --audit-level=high --json > npm-audit.json
       - name: Upload report
         if: always()
         uses: actions/upload-artifact@v4

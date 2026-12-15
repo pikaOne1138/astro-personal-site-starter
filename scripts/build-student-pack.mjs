@@ -44,6 +44,7 @@ for (const path of [
   'scripts/test-release-readiness.mjs',
   'scripts/qa-student-responsive.mjs',
   'scripts/export-starter.mjs',
+  'scripts/dependency-baseline.mjs',
   'scripts/theme-css.mjs',
   'scripts/design-scan.mjs',
   'scripts/check-start-record.mjs',
@@ -80,6 +81,7 @@ for (const path of [
   'scripts/audit-generated-links.mjs',
   'COMPONENTS.md'
 ]) add(path);
+add('package.json','scripts/dependency-source.json');
 add('docs/student-builder-pack/STUDENT-AGENTS.md', 'AGENTS.md');
 add('docs/student-builder-pack/PROJECT-TEMPLATE.md', 'PROJECT-TEMPLATE.md');
 add('docs/student-builder-pack/UPSTREAM-SOURCES.md', 'REFERENCE-NOTES.md');
