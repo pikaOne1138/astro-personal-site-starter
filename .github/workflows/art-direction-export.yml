@@ -27,7 +27,7 @@ jobs:
           node-version: '24'
       - name: Build independently exported sites and reject unsafe inputs
         run: node scripts/verify-art-direction-export.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: art-direction-independent-adapters

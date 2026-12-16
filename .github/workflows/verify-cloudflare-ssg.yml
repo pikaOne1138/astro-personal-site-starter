@@ -96,7 +96,7 @@ jobs:
         run: node scripts/verify-historic-regressions.mjs
       - name: Upload machine-readable quality coverage
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: quality-asset-coverage
           path: qa-artifacts/quality/
@@ -158,7 +158,7 @@ jobs:
         run: node scripts/qa-preparation-guide.mjs
       - name: Upload guide screenshots and results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: preparation-guide-visual-qa
           path: qa-artifacts/prepare/
@@ -198,7 +198,7 @@ jobs:
         run: node scripts/qa-layout-screenshots.mjs
       - name: Upload 48 screenshots and audit
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: layout-visual-qa
           path: qa-artifacts/layouts/
@@ -233,7 +233,7 @@ jobs:
         run: node scripts/qa-cloudflare-browser.mjs
       - name: Upload deployed Preview screenshots and objective browser audit
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: cloudflare-real-preview-browser
           path: qa-artifacts/preview/
@@ -310,7 +310,7 @@ jobs:
         run: node scripts/finalize-quality-dashboard.mjs
       - name: Upload final five-gate quality report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: quality-five-gates
           path: qa-artifacts/quality/
