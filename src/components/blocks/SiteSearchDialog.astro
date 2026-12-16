@@ -79,8 +79,14 @@ const base=import.meta.env.BASE_URL.endsWith('/')?import.meta.env.BASE_URL:impor
           ? '找到 '+exact.length+' 筆完整字串匹配'+(fuzzy.length?'，另有相關結果':'')+'（最多顯示 20 筆）'
           : found.results.length?'找到 '+found.results.length+' 筆相關頁面（最多顯示 20 筆）':'找不到符合關鍵字的頁面。';
         for(const entry of shown){
+          let safeHref = '';
+          try {
+            const parsed = new URL(entry.url, window.location.origin);
+            if (parsed.origin === window.location.origin) safeHref = parsed.pathname + parsed.search + parsed.hash;
+          } catch {}
+          if (!safeHref) continue;
           const li=document.createElement('li'),link=document.createElement('a');
-          link.href=entry.url;
+          link.href=safeHref;
           const title=document.createElement('strong');
           title.textContent=entry.title+(entry.isExact?' · 完整字串匹配':'');
           const excerpt=document.createElement('span');

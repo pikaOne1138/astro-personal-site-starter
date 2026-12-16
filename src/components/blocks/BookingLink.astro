@@ -7,7 +7,7 @@ const target=safe(href),embed=safe(embedUrl);
 <section class="practical-block practical-booking" aria-label="預約資訊">
   <h3>預約與初步聯絡</h3>
   <p>{description}</p>
-  {embed ? <iframe src={embed} title="外部預約服務" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe> :
+  {embed ? <iframe src={embed} title="外部預約服務" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-forms allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe> :
    target ? <a class="practical-action" href={target} target="_blank" rel="noopener noreferrer">{label} <span aria-hidden="true">↗</span></a> :
    <p class="practical-notice">目前未開放線上預約，請使用其他聯絡方式。</p>}
   {embed && <p class="practical-caption">預約內容由第三方服務提供，請先確認其個資政策。</p>}

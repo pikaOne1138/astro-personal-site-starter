@@ -39,7 +39,6 @@ const socialImage = image ? new URL(image, origin).href : undefined;
       description, datePublished: articlePublishedAt, ...(articleUpdatedAt ? { dateModified: articleUpdatedAt } : {}),
       mainEntityOfPage: canonical,
     }).replace(/</g, '\\u003c')} />}
-    <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

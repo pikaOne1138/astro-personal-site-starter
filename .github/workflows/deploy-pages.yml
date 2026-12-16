@@ -15,11 +15,8 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: read
   actions: read
-  pages: write
-  id-token: write
-  pull-requests: write
 
 jobs:
   preview-artifact-gate:
@@ -63,6 +60,12 @@ jobs:
     needs: preview-artifact-gate
     if: needs.preview-artifact-gate.outputs.eligible == 'true'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+      pages: write
+      id-token: write
+      pull-requests: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -77,7 +80,7 @@ jobs:
         with:
           node-version: '24'
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Build production site
         env:
           ASTRO_BASE_PATH: /astro-personal-site-starter

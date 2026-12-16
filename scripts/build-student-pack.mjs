@@ -1,4 +1,5 @@
 import { readdirSync, readFileSync, mkdirSync, writeFileSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join, resolve, sep } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import {layoutDefinitions} from '../src/data/layout-assembly/definitions.mjs';
@@ -151,7 +152,9 @@ function zip(items) {
  return Buffer.concat([...blocks,...central,end]);
 }
 mkdirSync(resolve('public'),{recursive:true});
+const sha256=(buf)=>createHash('sha256').update(buf).digest('hex');
 const data=zip(entries);writeFileSync(output,data);
+const checksums={'AI-建站資料包.zip':sha256(data)};
 console.log('Student distribution:',entries.size,'files,',data.length,'bytes');
 if(!entries.has('docs/student-builder-pack/HEALTH-CHECK-PROMPT.md'))throw Error('Missing student health check prompt');
 if(!entries.has('scripts/export-starter.mjs')||!entries.has('AGENTS.md')||!entries.has('PROJECT-TEMPLATE.md')||!entries.has('scripts/student-project-context.mjs')||!entries.has('.ai/astro-pr-preview/SKILL.md')||!entries.has('src/data/layout-directions.json'))throw Error('Student pack lacks required core files');
@@ -168,6 +171,9 @@ for(const [name,specific,description] of [
  files.set('START-HERE.md',Buffer.from('# '+description+'｜AI Skill 資料包\n\n這份 ZIP 只有 AI 操作 Skill 和必要的共用守則，不是可直接執行的 Astro 網站；建站 AI 需有檔案操作和建置能力。\n先讀 .ai/astro-site-entry/SKILL.md，然後讀 .ai/'+(name==='replica'?'url-to-frontend-replica':'astro-site-from-zero')+'/SKILL.md，其他 Skills 依實際工作按需讀取。\n不必先產生 Site Brief JSON，也不必登入老師的 Repository。使用者明確同意前不可 Merge 或正式發布。\n'));
  files.set('SKILL-PACK-VERSION.json',Buffer.from(JSON.stringify({schemaVersion:1,sourceCommit:sourceSha,route:name,skillFiles:[...files.keys()].filter(x=>x.startsWith('.ai/'))},null,2)+'\n'));
  const filename='AI-'+name+'-skill-pack.zip';
- writeFileSync(resolve('public/'+filename),zip(files));
+ const packBuf=zip(files);
+ writeFileSync(resolve('public/'+filename),packBuf);
+ checksums[filename]=sha256(packBuf);
  console.log('Route Skill pack:',name,files.size,'files');
 }
+writeFileSync(resolve('public/builder-pack-version.json'),JSON.stringify({...release,sha256:checksums},null,2)+'\n');
