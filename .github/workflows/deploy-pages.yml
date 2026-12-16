@@ -138,7 +138,7 @@ jobs:
           force: false
           single-commit: false
       - name: Upload combined production and preview site
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./dist
       - name: Publish through official GitHub Pages artifact deployment
